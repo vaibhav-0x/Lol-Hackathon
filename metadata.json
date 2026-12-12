@@ -1,0 +1,6 @@
+{
+  "name": "Brand Receipt by Jammie",
+  "description": "Turn any brand name or website into a hilarious, shareable café-style shopping receipt revealing its personality, green flags, tiny red flags, and unexpected charges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

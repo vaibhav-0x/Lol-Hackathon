@@ -1,0 +1,539 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-meme: "Archivo Black", "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sticker: "Fredoka", "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif-editorial: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-handwritten: "Caveat", cursive, sans-serif;
+
+  --color-meme-yellow: #FFE45C;
+  --color-orange: #FF6B35;
+  --color-ink: #181818;
+  --color-offwhite: #FFF9EF;
+  --color-meme-pink: #FF8FAB;
+  --color-sky: #8BD3F5;
+  --color-purple: #C8B6FF;
+  --color-success: #68B984;
+  --color-warning: #F07167;
+}
+
+@layer base {
+  html {
+    background-color: #FFF9EF;
+    color: #181818;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFF9EF;
+    color: #181818;
+    overflow-x: clip;
+    background-image: radial-gradient(rgba(24, 24, 24, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-meme {
+  font-family: var(--font-meme);
+}
+
+.font-sticker {
+  font-family: var(--font-sticker);
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+/* Neo-brutalist comic card & button treatments */
+.comic-card {
+  border: 2.5px solid #181818;
+  box-shadow: 6px 6px 0px #181818;
+}
+
+.comic-card-sm {
+  border: 2px solid #181818;
+  box-shadow: 4px 4px 0px #181818;
+}
+
+.comic-btn {
+  border: 2.5px solid #181818;
+  box-shadow: 4px 4px 0px #181818;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+.comic-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #181818;
+}
+
+.comic-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1.5px 1.5px 0px #181818;
+}
+
+.receipt-shadow {
+  box-shadow:
+    6px 6px 0px #181818,
+    0 20px 36px -16px rgba(24, 24, 24, 0.22);
+}
+
+.receipt-paper-texture {
+  background-color: #FFFCF5;
+  background-image: radial-gradient(rgba(24, 24, 24, 0.045) 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+
+.dotted-sep {
+  border-bottom: 1.5px dashed #C7BCA9;
+}
+
+/* ============================================================================
+   BRANDLOL ANIMATED RECEIPT KEYFRAMES (GPU-composited transform & opacity)
+   ============================================================================ */
+
+/* Printer LED blink */
+@keyframes bl-led-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+/* Cafe Bill: gentle coffee steam & subtle cup bounce */
+@keyframes bl-steam-rise {
+  0% {
+    opacity: 0.2;
+    transform: translateY(4px) translateX(0px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-2px) translateX(1.5px);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-7px) translateX(-1px);
+  }
+}
+
+@keyframes bl-cup-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+/* Wedding Invitation: flowers sway, hearts float, confetti falls, rings sparkle */
+@keyframes bl-flower-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes bl-heart-float {
+  0% {
+    opacity: 0.25;
+    transform: translateY(5px) scale(0.9);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06);
+  }
+  100% {
+    opacity: 0.2;
+    transform: translateY(-10px) scale(0.92);
+  }
+}
+
+@keyframes bl-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) rotate(0deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px) rotate(35deg);
+  }
+}
+
+@keyframes bl-ring-sparkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* Doctor Prescription: doctor waves, stethoscope swings */
+@keyframes bl-doctor-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes bl-stethoscope-swing {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+/* Movie Ticket: cinema bulbs flicker, popcorn bounces, spotlight sweeps */
+@keyframes bl-cinema-flicker {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  60% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes bl-popcorn-bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  35% {
+    transform: translateY(-4px);
+  }
+  65% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes bl-spotlight-sweep {
+  0%, 100% {
+    transform: translateX(-28%) skewX(-18deg);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translateX(115%) skewX(-18deg);
+    opacity: 0.24;
+  }
+}
+
+/* Boarding Pass: airplane glides, clouds float slowly */
+@keyframes bl-plane-glide {
+  0% {
+    transform: translateX(-10px) translateY(2px);
+  }
+  50% {
+    transform: translateX(10px) translateY(-3px);
+  }
+  100% {
+    transform: translateX(-10px) translateY(2px);
+  }
+}
+
+@keyframes bl-cloud-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+
+/* Newspaper: comic emphasis pop & reporter peek */
+@keyframes bl-comic-pulse {
+  0%, 100% {
+    transform: rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: rotate(-1deg) scale(1.06);
+  }
+}
+
+@keyframes bl-reporter-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Shopping Invoice: bag bounce */
+@keyframes bl-bag-bounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+}
+
+/* Fortune Card: stars twinkle, crystal ball glows, magical particles float */
+@keyframes bl-star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes bl-crystal-glow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes bl-magic-float {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-5px);
+  }
+}
+
+/* Subtle shared decorative float */
+@keyframes bl-float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.bl-anim-led {
+  animation: bl-led-blink 0.75s ease-in-out infinite;
+}
+
+.bl-anim-steam-1 {
+  animation: bl-steam-rise 2.8s ease-in-out infinite;
+}
+
+.bl-anim-steam-2 {
+  animation: bl-steam-rise 2.8s ease-in-out 0.9s infinite;
+}
+
+.bl-anim-cup-bounce {
+  animation: bl-cup-bounce 3s ease-in-out infinite;
+}
+
+.bl-anim-flower-left {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+  animation: bl-flower-sway 3.6s ease-in-out infinite;
+}
+
+.bl-anim-flower-right {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: bl-flower-sway 3.6s ease-in-out 1.2s infinite;
+}
+
+.bl-anim-heart-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-heart-float 3.2s ease-in-out infinite;
+}
+
+.bl-anim-heart-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-heart-float 3.4s ease-in-out 1.4s infinite;
+}
+
+.bl-anim-confetti-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-confetti-fall 3.8s ease-in-out infinite;
+}
+
+.bl-anim-confetti-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-confetti-fall 4.2s ease-in-out 1.2s infinite;
+}
+
+.bl-anim-confetti-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-confetti-fall 3.6s ease-in-out 2.1s infinite;
+}
+
+.bl-anim-ring-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-ring-sparkle 2.4s ease-in-out infinite;
+}
+
+.bl-anim-doctor-wave {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: bl-doctor-wave 2.6s ease-in-out infinite;
+}
+
+.bl-anim-stethoscope {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: bl-stethoscope-swing 3.2s ease-in-out infinite;
+}
+
+.bl-anim-cinema-bulb-1 {
+  animation: bl-cinema-flicker 2.2s ease-in-out infinite;
+}
+
+.bl-anim-cinema-bulb-2 {
+  animation: bl-cinema-flicker 2.2s ease-in-out 0.7s infinite;
+}
+
+.bl-anim-cinema-bulb-3 {
+  animation: bl-cinema-flicker 2.2s ease-in-out 1.4s infinite;
+}
+
+.bl-anim-popcorn-1 {
+  animation: bl-popcorn-bounce 2.4s ease-in-out infinite;
+}
+
+.bl-anim-popcorn-2 {
+  animation: bl-popcorn-bounce 2.4s ease-in-out 0.6s infinite;
+}
+
+.bl-anim-popcorn-3 {
+  animation: bl-popcorn-bounce 2.4s ease-in-out 1.2s infinite;
+}
+
+.bl-anim-spotlight {
+  animation: bl-spotlight-sweep 4.4s ease-in-out infinite;
+}
+
+.bl-anim-plane {
+  animation: bl-plane-glide 4.5s ease-in-out infinite;
+}
+
+.bl-anim-cloud-1 {
+  animation: bl-cloud-drift 4.6s ease-in-out infinite;
+}
+
+.bl-anim-cloud-2 {
+  animation: bl-cloud-drift 5s ease-in-out 1.4s infinite;
+}
+
+.bl-anim-comic-pulse {
+  animation: bl-comic-pulse 2.8s ease-in-out infinite;
+}
+
+.bl-anim-reporter-bob {
+  animation: bl-reporter-bob 3s ease-in-out infinite;
+}
+
+.bl-anim-bag-1 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: bl-bag-bounce 2.8s ease-in-out infinite;
+}
+
+.bl-anim-bag-2 {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: bl-bag-bounce 2.8s ease-in-out 0.7s infinite;
+}
+
+.bl-anim-star-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-star-twinkle 2.4s ease-in-out infinite;
+}
+
+.bl-anim-star-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-star-twinkle 2.8s ease-in-out 0.9s infinite;
+}
+
+.bl-anim-crystal-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-crystal-glow 3.2s ease-in-out infinite;
+}
+
+.bl-anim-magic-1 {
+  animation: bl-magic-float 3.4s ease-in-out infinite;
+}
+
+.bl-anim-magic-2 {
+  animation: bl-magic-float 3.8s ease-in-out 1.1s infinite;
+}
+
+.bl-anim-float-gentle {
+  animation: bl-float-gentle 3.8s ease-in-out infinite;
+}
+
+/* Freeze all decorative animations cleanly during static PNG capture */
+.receipt-capture-static *,
+.receipt-capture-static *::before,
+.receipt-capture-static *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Full reduced-motion accessibility compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [class*="bl-anim-"] {
+    animation: none !important;
+  }
+}
